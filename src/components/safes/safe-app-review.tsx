@@ -1123,12 +1123,12 @@ export function SafeAppReview() {
                 {!proposalIntegrity
                   ? "Awaiting Safe hash"
                   : proposalIntegrity.status === "verifying"
-                    ? "Verifying…"
+                    ? "Safe hash received"
                     : proposalIntegrity.status === "verified"
                       ? "Hash verified"
                       : proposalIntegrity.status === "mismatch"
                         ? "Hash mismatch"
-                        : "Hash unavailable"}
+                        : "Awaiting first signature"}
               </strong>
             </div>
 
@@ -1141,8 +1141,10 @@ export function SafeAppReview() {
               </p>
             ) : proposalIntegrity.status === "verifying" ? (
               <p>
-                Safe created the proposal. Inspector is waiting for its full
-                payload before confirming the hash.
+                Safe returned the transaction hash, but the complete published
+                proposal is not available yet. After the first owner signs,
+                reopen the pending transaction report so Inspector can
+                independently recompute and verify the hash.
               </p>
             ) : proposalIntegrity.status === "verified" ? (
               <>
@@ -1162,10 +1164,11 @@ export function SafeAppReview() {
               </p>
             ) : (
               <p>
-                Safe has not exposed the complete proposal payload yet, so
-                Inspector cannot claim that the hash is verified. Open the
-                pending transaction report and refresh before another owner
-                signs.
+                Safe returned the transaction hash, but has not exposed the
+                complete published proposal payload yet. This is expected
+                before the first owner signature. After that signature, open
+                the pending transaction report and confirm that it says
+                &ldquo;Hash verified&rdquo; before another owner signs.
               </p>
             )}
 
