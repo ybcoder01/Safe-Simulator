@@ -79,7 +79,8 @@
   align-items: center;
 }
 
-.sessionActions button {
+.sessionActions button,
+.sessionActions :global(.button) {
   min-height: auto;
   padding: 0.55rem 0.8rem;
   font-size: 0.78rem;
@@ -108,6 +109,37 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.resumeCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border: 1px solid rgba(93, 237, 173, 0.48);
+  border-radius: 1rem;
+  background: rgba(18, 63, 47, 0.3);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.resumeCard > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.resumeCard h2,
+.resumeCard p {
+  margin: 0;
+}
+
+.resumeCard p:not(:global(.eyebrow)) {
+  max-width: 70ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.resumeCard :global(.button) {
+  flex: none;
 }
 
 .integrityCard {
@@ -385,6 +417,15 @@
 
   .sessionActions {
     justify-content: flex-start;
+  }
+
+  .resumeCard {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .resumeCard :global(.button) {
+    justify-content: center;
   }
 
   .sessionActions button {
