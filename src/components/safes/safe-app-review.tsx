@@ -111,6 +111,16 @@ function shorten(value: string) {
   return value.length > 20 ? `${value.slice(0, 10)}…${value.slice(-8)}` : value;
 }
 
+function lastProposalStorageKey(
+  safe: Pick<SafeContext, "address" | "chainId">,
+) {
+  return `safe-inspector:last-proposal:${safe.chainId}:${safe.address.toLowerCase()}`;
+}
+
+function storedSafeTxHash(value: string | null) {
+  return value && /^0x[a-fA-F0-9]{64}$/.test(value) ? value : null;
+}
+
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
   return Promise.race([
     promise,
@@ -388,12 +398,18 @@ export function SafeAppReview() {
     void withTimeout(sdk.safe.getInfo(), SAFE_CONTEXT_TIMEOUT_MS)
       .then((info) => {
         if (!active) return;
-        setSafe({
+        const selectedSafe = {
           address: info.safeAddress,
           chainId: Number(info.chainId),
           owners: info.owners,
           threshold: info.threshold,
-        });
+        };
+        setSafe(selectedSafe);
+        setProposalHash(
+          storedSafeTxHash(
+            window.localStorage.getItem(lastProposalStorageKey(selectedSafe)),
+          ),
+        );
       })
       .catch((cause) => {
         if (!active) return;
@@ -872,6 +888,10 @@ export function SafeAppReview() {
         ],
       });
       setProposalHash(response.safeTxHash);
+      window.localStorage.setItem(
+        lastProposalStorageKey(safe),
+        response.safeTxHash,
+      );
       setProposalIntegrity({
         status: "verifying",
         safeTxHash: response.safeTxHash,
@@ -1019,6 +1039,12 @@ export function SafeAppReview() {
               >
                 {disconnecting ? "Disconnecting…" : "Disconnect dApp"}
               </button>
+              <Link
+                className="button button-secondary"
+                href={`/safe/${safe.chainId}/${safe.address}`}
+              >
+                Review pending transactions
+              </Link>
             </div>
           </div>
         ) : REOWN_PROJECT_ID ? (
@@ -1076,6 +1102,26 @@ export function SafeAppReview() {
         <p className="form-error" role="alert">
           {error}
         </p>
+      ) : null}
+
+      {!result && proposalHash ? (
+        <section className={styles.resumeCard} aria-live="polite">
+          <div>
+            <p className="eyebrow">Continue your review</p>
+            <h2>Resume the last Safe transaction report</h2>
+            <p>
+              The transaction reference is preserved for this Safe after a
+              refresh or owner-wallet switch. Reopen the report and confirm that
+              it says &ldquo;Hash verified&rdquo; before another owner signs.
+            </p>
+          </div>
+          <Link
+            className="button"
+            href={`/safe/${safe.chainId}/${safe.address}/tx/${proposalHash}`}
+          >
+            Resume pending transaction report
+          </Link>
+        </section>
       ) : null}
 
       {result ? (
