@@ -1,0 +1,23 @@
+# Safe Inspector
+
+> Safe Inspector provides read-only transaction intelligence for Safe accounts. It analyzes public blockchain data and never proposes, signs, or executes a transaction.
+
+## Core pages
+
+- [Home](https://safe-inspector.vercel.app/): Product purpose, safety model, and main workflows.
+- [Inspect a Safe](https://safe-inspector.vercel.app/safes): Import a Safe account and review its transaction history and pending actions.
+- [Use with Safe](https://safe-inspector.vercel.app/use-with-safe): Add Safe Inspector as a custom Safe app for review before confirmation.
+- [Live example](https://safe-inspector.vercel.app/safe/50/0xc8bae80ca5c2c9ec3bd4ac16c422220a33b6b173/tx/0xd424ea5162581bd8a8d34ed799f435629ae6be98d2e951443d8f33453c6d1640): A completed public transaction report.
+
+## Documentation
+
+- [Project documentation](https://github.com/ybcoder01/Safe-Simulator/blob/main/docs/PROJECT_STATUS.md): Architecture, evidence model, supported behavior, and limitations.
+- [Operations](https://github.com/ybcoder01/Safe-Simulator/blob/main/docs/OPERATIONS.md): Deployment, verification, and incident procedures.
+- [Attack-vector coverage](https://github.com/ybcoder01/Safe-Simulator/blob/main/docs/ATTACK_VECTOR_COVERAGE.md): Covered and explicitly unsupported attack classes.
+
+## Important limitations
+
+- Safe Inspector is not a signing surface and cannot execute transactions.
+- Analysis is evidence-based and may remain incomplete when verified code, traces, or state information is unavailable.
+- Unknown or unmapped behavior is reported as unknown rather than assumed safe.
+- Reports concern public-chain evidence and do not prove a signer's private intent.

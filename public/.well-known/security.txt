@@ -1,0 +1,4 @@
+Contact: https://github.com/ybcoder01/Safe-Simulator/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Canonical: https://safe-inspector.vercel.app/.well-known/security.txt
+Preferred-Languages: en

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { headers } from "next/headers";
 import type { ReactNode } from "react";
 
 import "./globals.css";
@@ -14,9 +15,30 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
+const siteUrl = new URL("https://safe-inspector.vercel.app");
+const description = "Read-only transaction intelligence for Safe accounts.";
+
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
+  applicationName: "Safe Inspector",
   title: { default: "Safe Inspector", template: "%s · Safe Inspector" },
-  description: "Read-only transaction intelligence for Safe accounts.",
+  description,
+  category: "security",
+  icons: {
+    icon: [{ url: "/safe-app-icon.svg", type: "image/svg+xml" }],
+  },
+  manifest: "/manifest.json",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
@@ -24,12 +46,40 @@ export const viewport: Viewport = {
   themeColor: "#07110e",
 };
 
-export default function RootLayout({
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Safe Inspector",
+  url: siteUrl.href,
+  description,
+  applicationCategory: "SecurityApplication",
+  operatingSystem: "Web",
+  isAccessibleForFree: true,
+  featureList: [
+    "Read-only Safe account inspection",
+    "Pending transaction analysis",
+    "Calldata, trace, event, and state-diff evidence",
+    "No transaction signing or execution",
+  ],
+} as const;
+
+export default async function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script
+          nonce={nonce}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
