@@ -310,11 +310,12 @@ export async function runTelegramSweepJob(job: SweepJob, ports: SweepPorts) {
   let failed = 0;
   for (const safe of page.items) {
     try {
-      const transactionPage = await ports.safeData.listQueuedMultisigTransactions(
-        safe,
-        null,
-        WATCH_PAGE_SIZE,
-      );
+      const transactionPage =
+        await ports.safeData.listQueuedMultisigTransactions(
+          safe,
+          null,
+          WATCH_PAGE_SIZE,
+        );
       const currentState = watchSnapshot(transactionPage.items);
       const previousState = await readCache<unknown>(
         ports.cache,

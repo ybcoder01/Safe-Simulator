@@ -183,6 +183,7 @@ export async function resolveNeutralTransactionAnalysis(
         await ports.cache.get<CachedNeutralTransactionAnalysis>(cacheKey);
       if (
         cached?.engineVersion === TRANSACTION_ANALYSIS_ENGINE_VERSION &&
+        cached.reviewContext &&
         cached.blockHash.toLowerCase() === transaction.blockHash.toLowerCase()
       ) {
         const persisted = await ports.persistence.findAnalysis(

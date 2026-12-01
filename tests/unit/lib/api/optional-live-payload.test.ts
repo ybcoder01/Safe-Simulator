@@ -77,9 +77,7 @@ describe("resolveOptionalLiveTransactionState", () => {
       status: "executed",
       executedTxHash: `0x${"b".repeat(64)}`,
     } as SafeTransaction;
-    const getMultisigTransactionState = vi
-      .fn()
-      .mockResolvedValue(transaction);
+    const getMultisigTransactionState = vi.fn().mockResolvedValue(transaction);
 
     await expect(
       resolveOptionalLiveTransactionState(
@@ -158,14 +156,8 @@ describe("mergeConfirmationSnapshots", () => {
   });
 
   it("deduplicates the same owner and prefers its live confirmation", () => {
-    const stored = confirmation(
-      `0x${"1".repeat(40)}`,
-      `0x${"a".repeat(130)}`,
-    );
-    const live = confirmation(
-      `0x${"1".repeat(40)}`,
-      `0x${"b".repeat(130)}`,
-    );
+    const stored = confirmation(`0x${"1".repeat(40)}`, `0x${"a".repeat(130)}`);
+    const live = confirmation(`0x${"1".repeat(40)}`, `0x${"b".repeat(130)}`);
 
     expect(mergeConfirmationSnapshots([stored], [live])).toEqual([live]);
   });

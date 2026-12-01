@@ -185,6 +185,10 @@ function ports(
   overrides: Record<string, unknown> = {},
   chainOverrides: Record<string, unknown> = {},
 ) {
+  const cache = {
+    get: vi.fn(),
+    set: vi.fn(),
+  };
   const persistence = {
     findTransaction: vi.fn(),
     findAnalysis: vi.fn(),
@@ -212,7 +216,7 @@ function ports(
   return {
     value: {
       abi: {},
-      cache: {},
+      cache,
       chain,
       persistence,
       safeData: {},
@@ -221,6 +225,7 @@ function ports(
     } as unknown as NeutralTransactionAnalysisPorts,
     persistence,
     chain,
+    cache,
   };
 }
 
@@ -236,6 +241,39 @@ beforeEach(() => {
 });
 
 describe("resolveNeutralTransactionAnalysis", () => {
+  it("recomputes legacy cached analysis that has no review context", async () => {
+    const state = ports();
+    state.cache.get.mockResolvedValue({
+      engineVersion: TRANSACTION_ANALYSIS_ENGINE_VERSION,
+      blockHash,
+    });
+    state.persistence.findAnalysis.mockResolvedValue({
+      safeTxHash,
+      engineVersion: TRANSACTION_ANALYSIS_ENGINE_VERSION,
+      verdict: "known",
+      findings: [],
+      simulation,
+      createdAt: 3,
+      immutable: true,
+      reviewContext: null,
+    } satisfies AnalysisResult);
+
+    const result = await resolveNeutralTransactionAnalysis(
+      transaction(),
+      state.value,
+    );
+
+    expect(resolveContractInsight).toHaveBeenCalled();
+    expect(result.reviewContext).toEqual(
+      expect.objectContaining({ capturedAt: 99 }),
+    );
+    expect(state.persistence.saveAnalysis).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reviewContext: expect.objectContaining({ capturedAt: 99 }),
+      }),
+    );
+  });
+
   it("persists immutable executed evidence without profile trust records", async () => {
     const state = ports();
     state.persistence.findExecutionEvidence.mockResolvedValue({

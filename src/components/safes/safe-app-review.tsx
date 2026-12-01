@@ -1211,10 +1211,10 @@ export function SafeAppReview() {
             ) : (
               <p>
                 Safe returned the transaction hash, but has not exposed the
-                complete published proposal payload yet. This is expected
-                before the first owner signature. After that signature, open
-                the pending transaction report and confirm that it says
-                &ldquo;Hash verified&rdquo; before another owner signs.
+                complete published proposal payload yet. This is expected before
+                the first owner signature. After that signature, open the
+                pending transaction report and confirm that it says &ldquo;Hash
+                verified&rdquo; before another owner signs.
               </p>
             )}
 

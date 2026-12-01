@@ -186,9 +186,7 @@ export class ViemChainAdapter implements ChainPort {
           ? toBlock - SAFE_EXECUTION_LOG_CHUNK_BLOCKS + 1n
           : earliest;
       const query = async (
-        event:
-          | typeof EXECUTION_SUCCESS_EVENT
-          | typeof EXECUTION_FAILURE_EVENT,
+        event: typeof EXECUTION_SUCCESS_EVENT | typeof EXECUTION_FAILURE_EVENT,
         status: "executed" | "failed",
       ) => {
         const logs = await client.getLogs({

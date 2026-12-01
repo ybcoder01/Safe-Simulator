@@ -1,10 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type {
-  Address,
-  ChainId,
-  SafeRef,
-} from "../../../../src/core/domain";
+import type { Address, ChainId, SafeRef } from "../../../../src/core/domain";
 import {
   balanceRequestConfig,
   normalizeDecodedData,
@@ -165,12 +161,14 @@ describe("Safe Queue Service", () => {
   });
 
   it("uses the executable Queue endpoint for pending ingestion", async () => {
-    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response(
-        JSON.stringify({ count: 1, next: null, results: [queueItem] }),
-        { status: 200, headers: { "content-type": "application/json" } },
-      ),
-    );
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(
+        new Response(
+          JSON.stringify({ count: 1, next: null, results: [queueItem] }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        ),
+      );
     try {
       await expect(
         new SafeApiAdapter().listPendingMultisigTransactions(

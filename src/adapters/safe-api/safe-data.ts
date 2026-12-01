@@ -389,9 +389,8 @@ export class SafeApiAdapter implements SafeDataPort {
     const path = executableOnly
       ? `/api/v1/multisig-transactions/queue?safes=${getAddress(safe.address)}:${safe.chainId}&${params}`
       : `/api/v1/safes/${getAddress(safe.address)}/multisig-transactions?chainId=${safe.chainId}&${params}`;
-    const response = await this.queueRequest<
-      QueuePage<QueueMultisigTransaction>
-    >(path);
+    const response =
+      await this.queueRequest<QueuePage<QueueMultisigTransaction>>(path);
     return {
       items: response.results.map((item) =>
         normalizeQueueTransaction(safe, item),

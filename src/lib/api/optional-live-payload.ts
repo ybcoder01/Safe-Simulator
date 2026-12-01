@@ -64,9 +64,7 @@ export async function resolveOptionalLiveTransactionState(
   let timeout: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([
-      safeData
-        .getMultisigTransactionState(safe, safeTxHash)
-        .catch(() => null),
+      safeData.getMultisigTransactionState(safe, safeTxHash).catch(() => null),
       new Promise<null>((resolve) => {
         timeout = setTimeout(() => resolve(null), timeoutMs);
       }),
