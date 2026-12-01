@@ -191,10 +191,10 @@ function ports(
   };
   const persistence = {
     findTransaction: vi.fn(),
-    findAnalysis: vi.fn(),
-    findExecutionEvidence: vi.fn(),
-    saveAnalysis: vi.fn(),
-    saveExecutionEvidence: vi.fn(),
+    findAnalysis: vi.fn().mockResolvedValue(null),
+    findExecutionEvidence: vi.fn().mockResolvedValue(null),
+    saveAnalysis: vi.fn().mockResolvedValue(undefined),
+    saveExecutionEvidence: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
   const chain = {
