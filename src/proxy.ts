@@ -14,7 +14,14 @@ export function proxy(request: NextRequest) {
   requestHeaders.set("Content-Security-Policy", policy);
   requestHeaders.set("x-nonce", nonce);
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  const acceptsMarkdown =
+    request.nextUrl.pathname === "/" &&
+    request.headers.get("accept")?.includes("text/markdown");
+  const response = acceptsMarkdown
+    ? NextResponse.rewrite(new URL("/index.md", request.url), {
+        request: { headers: requestHeaders },
+      })
+    : NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", policy);
   return response;
 }
