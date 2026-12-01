@@ -67,6 +67,7 @@ import { buildTransactionBrief } from "@/lib/transaction-brief";
 import { resolveTransactionActionLabel } from "@/lib/transaction-action-label";
 import { resolveNeutralTransactionAnalysis } from "@/lib/api/transaction-analysis";
 import { resolveExecutionTokenMetadata } from "@/lib/api/token-metadata";
+import { compareAnalysisReviewContexts } from "@/lib/api/review-drift";
 import { explorerTransactionUrl } from "@/lib/explorer-links";
 import { PROTOCOL_LABELS } from "@/lib/protocol-directory";
 import { resolveTransactionReviewPresentation } from "@/lib/transaction-review-presentation";
@@ -84,6 +85,17 @@ import {
   transactionReviewQueueFilterSchema,
 } from "@/lib/api/safe-details";
 import { resolveTransactionViews } from "@/lib/api/transaction-list";
+import {
+  mergeConfirmationSnapshots,
+  resolveOptionalLivePayload,
+  resolveOptionalLiveTransactionState,
+  resolveOptionalOnchainExecution,
+} from "@/lib/api/optional-live-payload";
+import {
+  findCompetingProposals,
+  transactionReviewFreshness,
+  verifySafeTransactionHash,
+} from "@/lib/api/transaction-integrity";
 
 interface PageProps {
   readonly params: Promise<{
@@ -113,6 +125,10 @@ function humanTokenAmount(
 
 function shorten(value: string) {
   return `${value.slice(0, 10)}…${value.slice(-8)}`;
+}
+
+function integrityValue(value: string) {
+  return value.length > 42 ? shorten(value) : value;
 }
 
 function formatDate(timestamp: number | null) {
@@ -169,6 +185,18 @@ export default async function TransactionDetailPage({
   const transactionHistoryPromise = persistence
     .listTransactions(safe.data, null, 250)
     .catch(() => null);
+  const livePayloadPromise =
+    persisted.status === "pending"
+      ? resolveOptionalLivePayload(safeData, safe.data, hash.data)
+      : Promise.resolve(null);
+  const liveTransactionPromise =
+    persisted.status === "pending"
+      ? resolveOptionalLiveTransactionState(safeData, safe.data, hash.data)
+      : Promise.resolve(null);
+  const onchainExecutionPromise =
+    persisted.status === "pending"
+      ? resolveOptionalOnchainExecution(chain, safe.data, hash.data)
+      : Promise.resolve(null);
   const transferHistoryPromise = persistence
     .listTransfers(safe.data, null, 250)
     .catch(() => null);
@@ -181,16 +209,45 @@ export default async function TransactionDetailPage({
     ? persistence.listAddressBookReviews(profileId, safe.data)
     : Promise.resolve([]);
 
-  const transaction = toTransactionView(persisted);
-  const neutralAnalysisPromise = resolveNeutralTransactionAnalysis(persisted, {
-    abi,
-    cache,
-    chain,
-    persistence,
-    safeData,
-    simulation: getSimulationPort(),
-    now: unixNow,
-  });
+  const currentTransactionPromise = Promise.all([
+    livePayloadPromise,
+    liveTransactionPromise,
+    onchainExecutionPromise,
+  ]).then(([livePayload, liveTransaction, onchainExecution]) => ({
+    ...persisted,
+    ...(onchainExecution
+      ? {
+          status: onchainExecution.status,
+          executedAt: onchainExecution.executedAt,
+          executedTxHash: onchainExecution.transactionHash,
+          blockNumber: onchainExecution.blockNumber,
+          blockHash: onchainExecution.blockHash,
+        }
+      : liveTransaction && liveTransaction.status !== "pending"
+        ? {
+            status: liveTransaction.status,
+            executedAt: liveTransaction.executedAt,
+            executedTxHash: liveTransaction.executedTxHash,
+            blockNumber: liveTransaction.blockNumber,
+            blockHash: liveTransaction.blockHash,
+          }
+        : {}),
+    confirmations: mergeConfirmationSnapshots(persisted.confirmations, [
+      ...(livePayload?.confirmations ?? []),
+      ...(liveTransaction?.confirmations ?? []),
+    ]),
+  }));
+  const neutralAnalysisPromise = currentTransactionPromise.then((current) =>
+    resolveNeutralTransactionAnalysis(current, {
+      abi,
+      cache,
+      chain,
+      persistence,
+      safeData,
+      simulation: getSimulationPort(),
+      now: unixNow,
+    }),
+  );
   const tokenMetadataPromise = neutralAnalysisPromise.then(({ execution }) =>
     resolveExecutionTokenMetadata(
       chain,
@@ -208,6 +265,8 @@ export default async function TransactionDetailPage({
     alertReceipts,
     addressBookReviews,
     tokenMetadata,
+    livePayload,
+    currentTransaction,
   ] = await Promise.all([
     neutralAnalysisPromise,
     addressBookPromise,
@@ -217,6 +276,8 @@ export default async function TransactionDetailPage({
     alertReceiptsPromise,
     addressBookReviewsPromise,
     tokenMetadataPromise,
+    livePayloadPromise,
+    currentTransactionPromise,
   ]);
   const {
     contract: insight,
@@ -226,7 +287,9 @@ export default async function TransactionDetailPage({
     targetRuntimeCode,
     internalProxyBoundaries,
     routeAttestation,
+    reviewContext,
   } = analysis;
+  const transaction = toTransactionView(currentTransaction);
   const decoded = insight.decoded;
   const nestedCalls =
     decoded?.parameters.flatMap((parameter) => parameter.nestedCalls) ?? [];
@@ -265,7 +328,7 @@ export default async function TransactionDetailPage({
   const alertTimeline =
     authenticAlertReceipts.length > 0
       ? buildStageTimeline({
-          transaction: persisted,
+          transaction: currentTransaction,
           threshold:
             authenticAlertReceipts[0]?.payload.threshold ??
             currentSafe.threshold,
@@ -283,6 +346,22 @@ export default async function TransactionDetailPage({
   const lifecycleStatus = transactionLifecycleStatus(
     transaction,
     currentSafe.nonce.toString(),
+  );
+  const hashVerification = verifySafeTransactionHash(
+    livePayload,
+    persisted.safeTxHash,
+  );
+  const competingProposals = findCompetingProposals(
+    persisted,
+    transactionHistoryPage?.items ?? [],
+  );
+  const reviewFreshness = transactionReviewFreshness(
+    reviewContext.capturedAt,
+    unixNow(),
+  );
+  const reviewDrift = compareAnalysisReviewContexts(
+    analysis.persisted.reviewContext ?? null,
+    reviewContext,
   );
   const reviewPosition = reviewQueue.findIndex(
     (item) => item.safeTxHash.toLowerCase() === hash.data.toLowerCase(),
@@ -340,7 +419,8 @@ export default async function TransactionDetailPage({
     : null;
   const nativeSentAmount =
     persisted.value > 0n &&
-    (persisted.status === "pending" || persisted.status === "executed")
+    (currentTransaction.status === "pending" ||
+      currentTransaction.status === "executed")
       ? groupDigits(formatTokenAmount(persisted.value.toString(), 18))
       : null;
   const nativeSymbol = nativeAssetSymbol(safe.data.chainId);
@@ -522,7 +602,7 @@ export default async function TransactionDetailPage({
   const brief = buildTransactionBrief({
     signal: reviewPresentation.signal,
     signalDetail: reviewPresentation.detail,
-    status: persisted.status,
+    status: currentTransaction.status,
     safeAddress: persisted.safe.address,
     movements: briefMovements,
     nativeSent: nativeSentAmount
@@ -545,7 +625,7 @@ export default async function TransactionDetailPage({
     treasuryChecks,
   });
   const currentStage = currentStageFromTransaction(
-    persisted,
+    currentTransaction,
     currentSafe.threshold,
   );
   const summaryEndpoint = `/api/v1/safes/${safe.data.chainId}/${safe.data.address}/tx/${hash.data}/summary`;
@@ -646,11 +726,158 @@ export default async function TransactionDetailPage({
           </section>
         ) : null}
 
+        {persisted.status === "pending" ? (
+          <section
+            className={`transaction-integrity-panel integrity-${hashVerification.status}`}
+            aria-labelledby="transaction-integrity-title"
+          >
+            <div className="transaction-integrity-heading">
+              <div>
+                <p className="eyebrow">Signed payload integrity</p>
+                <h2 id="transaction-integrity-title">
+                  Transaction identity and review freshness
+                </h2>
+              </div>
+              <span
+                className={`integrity-status integrity-${hashVerification.status}`}
+              >
+                {hashVerification.status === "verified"
+                  ? "Hash verified"
+                  : hashVerification.status === "mismatch"
+                    ? "Hash mismatch"
+                    : "Hash unavailable"}
+              </span>
+            </div>
+
+            {hashVerification.status === "verified" ? (
+              <p>
+                Safe Inspector independently recomputed the Safe transaction
+                hash from the target, value, calldata, operation, gas, refund,
+                and nonce fields. It matches the hash owners are signing.
+              </p>
+            ) : hashVerification.status === "mismatch" ? (
+              <p className="integrity-critical">
+                Do not sign or execute this proposal. The transaction fields
+                produce a different Safe transaction hash than the supplied
+                hash.
+              </p>
+            ) : (
+              <p>
+                The complete live Safe payload was unavailable, so its signed
+                hash could not be independently recomputed. Refresh before
+                signing.
+              </p>
+            )}
+
+            <dl className="transaction-integrity-grid">
+              <div>
+                <dt>Analysis checked</dt>
+                <dd>{formatDate(reviewFreshness.analyzedAt)}</dd>
+              </div>
+              <div>
+                <dt>Review state</dt>
+                <dd>
+                  {reviewFreshness.status === "fresh"
+                    ? `Fresh until ${formatDate(reviewFreshness.expiresAt)}`
+                    : "Expired — refresh before signing"}
+                </dd>
+              </div>
+              <div>
+                <dt>Same-nonce alternatives</dt>
+                <dd>
+                  {competingProposals.length === 0
+                    ? "None found in synchronized history"
+                    : `${competingProposals.length} competing proposal${competingProposals.length === 1 ? "" : "s"} found`}
+                </dd>
+              </div>
+            </dl>
+
+            {currentTransaction.status === "pending" ? (
+              <div
+                className={`review-drift review-drift-${reviewDrift.status}`}
+                role={
+                  reviewDrift.changes.some(
+                    (change) => change.severity !== "info",
+                  )
+                    ? "alert"
+                    : "status"
+                }
+              >
+                <strong>
+                  {reviewDrift.status === "unchanged"
+                    ? "No environmental change since the original review"
+                    : reviewDrift.status === "changed"
+                      ? "The execution environment changed after the original review"
+                      : "Original review baseline unavailable"}
+                </strong>
+                <p>
+                  {reviewDrift.baselineAt
+                    ? `Compared with the review recorded ${formatDate(reviewDrift.baselineAt)}.`
+                    : "This analysis version has not recorded a comparison baseline yet."}
+                </p>
+                {reviewDrift.changes.length > 0 ? (
+                  <ul>
+                    {reviewDrift.changes.map((change) => (
+                      <li
+                        className={`review-drift-${change.severity}`}
+                        key={change.key}
+                      >
+                        <b>{change.title}:</b> {change.detail}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
+
+            {competingProposals.length > 0 ? (
+              <div className="competing-proposals" role="alert">
+                <strong>
+                  Another proposal uses nonce {transaction.nonce}. Only one
+                  proposal at this nonce can execute.
+                </strong>
+                {competingProposals.map((proposal) => (
+                  <article key={proposal.safeTxHash}>
+                    <div>
+                      <Link href={`${safePath}/tx/${proposal.safeTxHash}`}>
+                        {shorten(proposal.safeTxHash)}
+                      </Link>
+                      <span>{proposal.status}</span>
+                    </div>
+                    {proposal.differences.length > 0 ? (
+                      <ul>
+                        {proposal.differences.map((item) => (
+                          <li key={item.field}>
+                            <b>{item.label}:</b>{" "}
+                            <code>{integrityValue(item.current)}</code> →{" "}
+                            <code>{integrityValue(item.competing)}</code>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>
+                        Core action fields match. Review the full gas and refund
+                        fields because the signed hashes still differ.
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            ) : null}
+
+            <small>
+              Refresh and review again after a new signature, a competing
+              proposal, or any delay before execution. This check does not
+              execute or block the Safe transaction.
+            </small>
+          </section>
+        ) : null}
+
         <TransactionBriefPanel
           addressBook={addressBook}
           brief={brief}
           chainId={safe.data.chainId}
-          executed={persisted.status === "executed"}
+          executed={currentTransaction.status === "executed"}
           flow={briefFlow}
           knownLabels={briefLabels}
           safeAddress={persisted.safe.address}
@@ -941,7 +1168,7 @@ export default async function TransactionDetailPage({
                 </span>
               </div>
               <EvidenceFindings
-                executed={persisted.status === "executed"}
+                executed={currentTransaction.status === "executed"}
                 findings={userFacingFindings}
               />
             </section>
@@ -988,7 +1215,7 @@ export default async function TransactionDetailPage({
         <TransactionReviewWorkflow
           chainId={safe.data.chainId}
           evidenceVersion={`${TRANSACTION_ANALYSIS_ENGINE_VERSION}+${EXECUTION_EVIDENCE_ENGINE_VERSION}@${execution.blockNumber ?? "latest"}`}
-          executed={persisted.status === "executed"}
+          executed={currentTransaction.status === "executed"}
           findings={userFacingFindings}
           hasAddressBook={Boolean(profileId)}
           safeAddress={safe.data.address}

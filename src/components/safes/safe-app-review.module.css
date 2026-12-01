@@ -79,7 +79,8 @@
   align-items: center;
 }
 
-.sessionActions button {
+.sessionActions button,
+.sessionActions :global(.button) {
   min-height: auto;
   padding: 0.55rem 0.8rem;
   font-size: 0.78rem;
@@ -108,6 +109,120 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.resumeCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border: 1px solid rgba(93, 237, 173, 0.48);
+  border-radius: 1rem;
+  background: rgba(18, 63, 47, 0.3);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.resumeCard > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.resumeCard h2,
+.resumeCard p {
+  margin: 0;
+}
+
+.resumeCard p:not(:global(.eyebrow)) {
+  max-width: 70ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.resumeCard :global(.button) {
+  flex: none;
+}
+
+.integrityCard {
+  display: grid;
+  gap: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(9, 28, 22, 0.48);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.integrityVerified {
+  border-color: rgba(93, 237, 173, 0.48);
+  background: rgba(18, 63, 47, 0.36);
+}
+
+.integrityMismatch {
+  border-color: rgba(255, 120, 105, 0.62);
+  background: rgba(91, 35, 31, 0.28);
+}
+
+.integrityHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.integrityHeading > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.integrityHeading span {
+  color: var(--accent);
+  font: 0.72rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.integrityHeading h3,
+.integrityCard p {
+  margin: 0;
+}
+
+.integrityHeading h3 {
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+}
+
+.integrityHeading strong {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.35rem 0.6rem;
+  color: var(--muted);
+  font: 0.68rem var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.integrityVerified .integrityHeading strong {
+  color: var(--accent);
+}
+
+.integrityMismatch .integrityHeading strong,
+.integrityAlert {
+  color: #ff9d91;
+}
+
+.integrityCard p {
+  max-width: 82ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.signatureProgress {
+  font-size: 0.8rem;
+}
+
+.integrityLink {
+  justify-self: start;
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .summaryCard {
@@ -304,6 +419,15 @@
     justify-content: flex-start;
   }
 
+  .resumeCard {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .resumeCard :global(.button) {
+    justify-content: center;
+  }
+
   .sessionActions button {
     width: auto;
   }
@@ -313,8 +437,17 @@
   }
 
   .summaryHeading,
+  .integrityHeading,
   .technicalDetails > summary {
     align-items: flex-start;
+  }
+
+  .integrityHeading {
+    display: grid;
+  }
+
+  .integrityHeading strong {
+    justify-self: start;
   }
 
   .technicalDetails > summary {

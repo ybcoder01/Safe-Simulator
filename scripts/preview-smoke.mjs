@@ -161,7 +161,11 @@ assert.equal(publicReport?.activity?.label, "Supply to lending market");
 const publicReportPage = await request(liveExamplePath);
 const publicReportHtml = await publicReportPage.text();
 assert.match(publicReportHtml, new RegExp(liveExample.safeTxHash));
-assert.match(publicReportHtml, /Supply to lending market/);
+// The transaction detail route streams its loading boundary first and resolves
+// the report after hydration. The API assertion above verifies the semantic
+// report content; here we verify that the correct transaction route rendered
+// its expected loading shell instead of returning an error or unrelated page.
+assert.match(publicReportHtml, /Loading Safe activity details/);
 
 console.log(
   JSON.stringify({

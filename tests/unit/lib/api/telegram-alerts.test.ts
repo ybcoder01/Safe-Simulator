@@ -341,7 +341,7 @@ describe("Telegram transaction alerts", () => {
         },
         queue: { enqueue },
         safeData: {
-          listMultisigTransactions: vi.fn().mockResolvedValue({
+          listQueuedMultisigTransactions: vi.fn().mockResolvedValue({
             items: [transaction(0)],
             nextCursor: null,
             total: 1,
@@ -396,7 +396,7 @@ describe("Telegram transaction alerts", () => {
       },
       queue: { enqueue },
       safeData: {
-        listMultisigTransactions: vi.fn().mockResolvedValue({
+        listQueuedMultisigTransactions: vi.fn().mockResolvedValue({
           items: [transaction()],
           nextCursor: null,
           total: 1,
@@ -418,8 +418,52 @@ describe("Telegram transaction alerts", () => {
     expect(ports.persistence.listTelegramSubscriptions).toHaveBeenCalledOnce();
     expect(ports.persistence.recordTelegramWatchResult).toHaveBeenCalledOnce();
     expect(ports.chain.getSafeSnapshot).toHaveBeenCalledOnce();
-    expect(ports.safeData.listMultisigTransactions).toHaveBeenCalledTimes(2);
-    expect(enqueue).not.toHaveBeenCalled();
+    expect(ports.safeData.listQueuedMultisigTransactions).toHaveBeenCalledTimes(
+      2,
+    );
+    expect(enqueue).toHaveBeenCalledTimes(2);
+  });
+
+  it("alerts on an observed Queue change even when capture already persisted it", async () => {
+    const enqueue = vi.fn().mockResolvedValue({ jobId: "job" });
+    const current = transaction();
+    const result = await runTelegramWatchJob(
+      { type: "telegram-watch", safe },
+      {
+        cache: memoryCache(),
+        chain: { getSafeSnapshot: vi.fn().mockResolvedValue(currentSnapshot) },
+        persistence: {
+          listTelegramSubscriptions: vi.fn().mockResolvedValue([
+            {
+              id: "sub",
+              profileId: "p",
+              safe,
+              chatId: "1",
+              enabled: true,
+              createdAt: 50,
+            },
+          ]),
+          findTransaction: vi.fn().mockResolvedValue(current),
+          recordTelegramWatchResult: vi.fn().mockResolvedValue(undefined),
+          upsertSafe: vi.fn().mockResolvedValue(undefined),
+          upsertTransactions: vi.fn().mockResolvedValue(undefined),
+        },
+        queue: { enqueue },
+        safeData: {
+          listQueuedMultisigTransactions: vi.fn().mockResolvedValue({
+            items: [current],
+            nextCursor: null,
+            total: 1,
+          }),
+        },
+        now: () => 300,
+      },
+      undefined,
+      new Set([current.safeTxHash.toLowerCase()]),
+    );
+
+    expect(result).toEqual({ status: "watching", changes: 1 });
+    expect(enqueue).toHaveBeenCalledTimes(2);
   });
 
   it("saves a signed receipt before sending a verification-only alert", async () => {

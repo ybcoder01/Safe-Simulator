@@ -22,10 +22,10 @@ importers:
         version: 0.41.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(viem@2.55.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7))
       '@privy-io/react-auth':
         specifier: ^3.52.0
-        version: 3.52.0(@solana-program/system@0.10.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)))(@solana-program/token@0.9.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)))(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(@stripe/stripe-js@1.54.2)(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
+        version: 3.52.0(@solana-program/system@0.10.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)))(@solana-program/token@0.9.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)))(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(@stripe/stripe-js@1.54.2)(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
       '@reown/walletkit':
         specifier: 1.6.0
-        version: 1.6.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+        version: 1.6.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@safe-global/api-kit':
         specifier: 5.0.2
         version: 5.0.2(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
@@ -33,20 +33,20 @@ importers:
         specifier: 9.1.0
         version: 9.1.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@upstash/qstash':
-        specifier: 2.11.3
-        version: 2.11.3
+        specifier: 2.13.0
+        version: 2.13.0
       '@upstash/redis':
-        specifier: 1.38.3
-        version: 1.38.3
+        specifier: 1.41.1
+        version: 1.41.1
       '@walletconnect/core':
         specifier: 2.25.0
-        version: 2.25.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+        version: 2.25.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@walletconnect/utils':
         specifier: 2.25.0
-        version: 2.25.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+        version: 2.25.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       drizzle-orm:
         specifier: 0.45.2
-        version: 0.45.2(@upstash/redis@1.38.3)(postgres@3.4.9)
+        version: 0.45.2(@upstash/redis@1.41.1)(postgres@3.4.9)
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@24.3.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -2046,11 +2046,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@upstash/qstash@2.11.3':
-    resolution: {integrity: sha512-d5saGTDlkbKDFSANENtyf+zqkJen9ho17S24x9lXo+DwWjZ9IDM5WKUzUsshUv8ufZsSpxJWyrZ8jZ6r8dBuhg==}
+  '@upstash/qstash@2.13.0':
+    resolution: {integrity: sha512-0ZWXXRZLAW68F6pmsJ7fl+D6O6DJJG67SYkOWUJYU+/3dJbigJEPFqCxLXfScwNAlmizHx6vF9nbFLPHwVlgBg==}
 
-  '@upstash/redis@1.38.3':
-    resolution: {integrity: sha512-vtS0BonQHU6kDSWvHTISh+LOuLIEk+jeMXebv20CDJ/aHGOG085SGa8OpI+I+Ow8WgPFhqH23XG8kQ2LXXRnag==}
+  '@upstash/redis@1.41.1':
+    resolution: {integrity: sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w==}
 
   '@vitest/coverage-v8@4.1.11':
     resolution: {integrity: sha512-8MVGEFnJIcdGjcbfKmeq8z0pZHH0JlVtoVZH9Q/qwUp6wyFnEJUBMrw9DCaj+ra3vShGmhavjalMIhPNxZAUcw==}
@@ -2516,10 +2516,6 @@ packages:
 
   crypt@0.0.2:
     resolution: {integrity: sha512-mCxBlsHFYh9C+HVpiEacem8FEBnMXgU9gy4zmNC+SXAZNB/1idgp/aulFJ4FgCi7GPEVbfyng092GqL2k2rmow==}
-
-  crypto-js@4.2.0:
-    resolution: {integrity: sha512-KALDyEYgpY+Rlob/iriUtjV6d5Eq+Y191A5g4UqLAi8CyGP9N1+FdVbkc1SxKc2r4YAYqG8JzO2KGL+AizD70Q==}
-    deprecated: Active development of CryptoJS has been discontinued. This library is no longer maintained.
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
@@ -5522,7 +5518,7 @@ snapshots:
 
   '@privy-io/popup@0.0.6': {}
 
-  '@privy-io/react-auth@3.52.0(@solana-program/system@0.10.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)))(@solana-program/token@0.9.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)))(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(@stripe/stripe-js@1.54.2)(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@privy-io/react-auth@3.52.0(@solana-program/system@0.10.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)))(@solana-program/token@0.9.0(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)))(@solana/kit@5.5.1(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(@stripe/stripe-js@1.54.2)(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@base-org/account': 1.1.1(@types/react@19.1.12)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
       '@base-ui/react': 1.9.0(@types/react@19.1.12)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -5547,8 +5543,8 @@ snapshots:
       '@stripe/crypto': 1.1.3(@stripe/stripe-js@1.54.2)
       '@tanstack/react-virtual': 3.14.21(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@wallet-standard/app': 1.1.1
-      '@walletconnect/ethereum-provider': 2.26.0(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@walletconnect/universal-provider': 2.26.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/ethereum-provider': 2.26.0(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.26.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@x402/core': 2.31.0
       '@x402/evm': 2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)
       eventemitter3: 5.0.1
@@ -5652,11 +5648,11 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-controllers@1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@reown/appkit-controllers@1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@reown/appkit-common': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@reown/appkit-wallet': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)
-      '@walletconnect/universal-provider': 2.23.7(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.23.7(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       valtio: 2.1.7(@types/react@19.1.12)(react@19.2.8)
       viem: 2.55.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
     transitivePeerDependencies:
@@ -5687,12 +5683,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-pay@1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@reown/appkit-pay@1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@reown/appkit-common': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-ui': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-utils': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-ui': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-utils': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)
       lit: 3.3.0
       valtio: 2.1.7(@types/react@19.1.12)(react@19.2.8)
     transitivePeerDependencies:
@@ -5736,13 +5732,13 @@ snapshots:
     dependencies:
       buffer: 6.0.3
 
-  '@reown/appkit-scaffold-ui@1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)':
+  '@reown/appkit-scaffold-ui@1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)':
     dependencies:
       '@reown/appkit-common': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-pay': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-ui': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-utils': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-pay': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-ui': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-utils': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)
       '@reown/appkit-wallet': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)
       lit: 3.3.0
     transitivePeerDependencies:
@@ -5783,11 +5779,11 @@ snapshots:
       - valtio
       - zod
 
-  '@reown/appkit-ui@1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@reown/appkit-ui@1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@phosphor-icons/webcomponents': 2.1.5
       '@reown/appkit-common': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@reown/appkit-wallet': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)
       lit: 3.3.0
       qrcode: 1.5.3
@@ -5819,15 +5815,15 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/appkit-utils@1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)':
+  '@reown/appkit-utils@1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)':
     dependencies:
       '@reown/appkit-common': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@reown/appkit-polyfills': 1.8.19
       '@reown/appkit-wallet': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)
       '@wallet-standard/wallet': 1.1.0
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/universal-provider': 2.23.7(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.23.7(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       valtio: 2.1.7(@types/react@19.1.12)(react@19.2.8)
       viem: 2.55.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
     optionalDependencies:
@@ -5882,17 +5878,17 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@reown/appkit@1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@reown/appkit@1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@reown/appkit-common': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-pay': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-controllers': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-pay': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
       '@reown/appkit-polyfills': 1.8.19
-      '@reown/appkit-scaffold-ui': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)
-      '@reown/appkit-ui': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@reown/appkit-utils': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)
+      '@reown/appkit-scaffold-ui': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)
+      '@reown/appkit-ui': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(bufferutil@4.1.0)(react@19.2.8)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit-utils': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(valtio@2.1.7(@types/react@19.1.12)(react@19.2.8))(zod@4.6.7)
       '@reown/appkit-wallet': 1.8.19(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)
-      '@walletconnect/universal-provider': 2.23.7(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/universal-provider': 2.23.7(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       bs58: 6.0.0
       semver: 7.7.2
       valtio: 2.1.7(@types/react@19.1.12)(react@19.2.8)
@@ -5936,16 +5932,16 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@reown/walletkit@1.6.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@reown/walletkit@1.6.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
-      '@walletconnect/core': 2.25.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/core': 2.25.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@walletconnect/jsonrpc-provider': 1.0.14
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/pay': 1.1.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
-      '@walletconnect/sign-client': 2.25.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@walletconnect/types': 2.25.0(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.25.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/pay': 1.1.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/sign-client': 2.25.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/types': 2.25.0(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.25.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -6792,13 +6788,13 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
 
-  '@upstash/qstash@2.11.3':
+  '@upstash/qstash@2.13.0':
     dependencies:
-      crypto-js: 4.2.0
       jose: 5.10.0
       neverthrow: 7.2.0
+      uncrypto: 0.1.3
 
-  '@upstash/redis@1.38.3':
+  '@upstash/redis@1.41.1':
     dependencies:
       uncrypto: 0.1.3
 
@@ -6867,21 +6863,21 @@ snapshots:
     dependencies:
       '@wallet-standard/base': 1.1.1
 
-  '@walletconnect/core@2.23.7(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/core@2.23.7(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-provider': 1.0.14
       '@walletconnect/jsonrpc-types': 1.0.4
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/jsonrpc-ws-connection': 1.0.16(bufferutil@4.1.0)(utf-8-validate@5.0.10)
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       '@walletconnect/relay-api': 1.0.11
       '@walletconnect/relay-auth': 1.1.0
       '@walletconnect/safe-json': 1.0.2
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.23.7(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.23.7(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/types': 2.23.7(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.23.7(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       '@walletconnect/window-getters': 1.0.1
       es-toolkit: 1.44.0
       events: 3.3.0
@@ -6911,21 +6907,21 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/core@2.25.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/core@2.25.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-provider': 1.0.14
       '@walletconnect/jsonrpc-types': 1.0.4
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/jsonrpc-ws-connection': 1.0.16(bufferutil@4.1.0)(utf-8-validate@5.0.10)
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       '@walletconnect/relay-api': 1.0.11
       '@walletconnect/relay-auth': 1.1.0
       '@walletconnect/safe-json': 1.0.2
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.25.0(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.25.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/types': 2.25.0(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.25.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       '@walletconnect/window-getters': 1.0.1
       es-toolkit: 1.45.1
       events: 3.3.0
@@ -6955,21 +6951,21 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/core@2.26.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/core@2.26.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-provider': 1.0.14
       '@walletconnect/jsonrpc-types': 1.0.4
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/jsonrpc-ws-connection': 1.0.16(bufferutil@4.1.0)(utf-8-validate@5.0.10)
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       '@walletconnect/relay-api': 1.0.11
       '@walletconnect/relay-auth': 1.1.0
       '@walletconnect/safe-json': 1.0.2
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.26.0(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.26.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/types': 2.26.0(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.26.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       '@walletconnect/window-getters': 1.0.1
       es-toolkit: 1.45.1
       events: 3.3.0
@@ -7003,14 +6999,14 @@ snapshots:
     dependencies:
       tslib: 1.14.1
 
-  '@walletconnect/ethereum-provider@2.26.0(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/ethereum-provider@2.26.0(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
-      '@reown/appkit': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.38.3)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@reown/appkit': 1.8.19(@types/react@19.1.12)(@upstash/redis@1.41.1)(@x402/core@2.31.0)(@x402/evm@2.31.0(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10))(bufferutil@4.1.0)(debug@4.4.3(supports-color@7.2.0))(react@19.2.8)(supports-color@7.2.0)(typescript@5.9.2)(use-sync-external-store@1.7.0(react@19.2.8))(utf-8-validate@5.0.10)(zod@4.6.7)
       '@walletconnect/jsonrpc-types': 1.0.4
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
-      '@walletconnect/types': 2.26.0(@upstash/redis@1.38.3)
-      '@walletconnect/universal-provider': 2.26.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@walletconnect/utils': 2.26.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
+      '@walletconnect/types': 2.26.0(@upstash/redis@1.41.1)
+      '@walletconnect/universal-provider': 2.26.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/utils': 2.26.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -7096,11 +7092,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@walletconnect/keyvaluestorage@1.1.1(@upstash/redis@1.38.3)':
+  '@walletconnect/keyvaluestorage@1.1.1(@upstash/redis@1.41.1)':
     dependencies:
       '@walletconnect/safe-json': 1.0.2
       idb-keyval: 6.3.0
-      unstorage: 1.17.6(@upstash/redis@1.38.3)(idb-keyval@6.3.0)
+      unstorage: 1.17.6(@upstash/redis@1.41.1)(idb-keyval@6.3.0)
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -7126,10 +7122,10 @@ snapshots:
       '@walletconnect/safe-json': 1.0.2
       pino: 10.0.0
 
-  '@walletconnect/pay@1.1.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)':
+  '@walletconnect/pay@1.1.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)':
     dependencies:
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/utils': 2.25.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/utils': 2.25.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       brotli: 1.3.3
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -7170,16 +7166,16 @@ snapshots:
     dependencies:
       tslib: 1.14.1
 
-  '@walletconnect/sign-client@2.23.7(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/sign-client@2.23.7(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
-      '@walletconnect/core': 2.23.7(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/core': 2.23.7(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@walletconnect/events': 1.0.1
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.23.7(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.23.7(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/types': 2.23.7(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.23.7(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -7206,14 +7202,14 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/sign-client@2.25.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/sign-client@2.25.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
-      '@walletconnect/core': 2.25.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/core': 2.25.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.25.0(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.25.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/types': 2.25.0(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.25.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -7240,14 +7236,14 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/sign-client@2.26.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/sign-client@2.26.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
-      '@walletconnect/core': 2.26.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/core': 2.26.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@walletconnect/jsonrpc-utils': 1.0.8
       '@walletconnect/logger': 3.0.2
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.26.0(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.26.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/types': 2.26.0(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.26.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       events: 3.3.0
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -7278,12 +7274,12 @@ snapshots:
     dependencies:
       tslib: 1.14.1
 
-  '@walletconnect/types@2.23.7(@upstash/redis@1.38.3)':
+  '@walletconnect/types@2.23.7(@upstash/redis@1.41.1)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-types': 1.0.4
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       events: 3.3.0
     transitivePeerDependencies:
@@ -7307,12 +7303,12 @@ snapshots:
       - ioredis
       - uploadthing
 
-  '@walletconnect/types@2.25.0(@upstash/redis@1.38.3)':
+  '@walletconnect/types@2.25.0(@upstash/redis@1.41.1)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-types': 1.0.4
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       events: 3.3.0
     transitivePeerDependencies:
@@ -7336,12 +7332,12 @@ snapshots:
       - ioredis
       - uploadthing
 
-  '@walletconnect/types@2.26.0(@upstash/redis@1.38.3)':
+  '@walletconnect/types@2.26.0(@upstash/redis@1.41.1)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/heartbeat': 1.2.2
       '@walletconnect/jsonrpc-types': 1.0.4
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       events: 3.3.0
     transitivePeerDependencies:
@@ -7365,18 +7361,18 @@ snapshots:
       - ioredis
       - uploadthing
 
-  '@walletconnect/universal-provider@2.23.7(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/universal-provider@2.23.7(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/jsonrpc-http-connection': 1.0.8
       '@walletconnect/jsonrpc-provider': 1.0.14
       '@walletconnect/jsonrpc-types': 1.0.4
       '@walletconnect/jsonrpc-utils': 1.0.8
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/sign-client': 2.23.7(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@walletconnect/types': 2.23.7(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.23.7(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/sign-client': 2.23.7(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/types': 2.23.7(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.23.7(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       es-toolkit: 1.44.0
       events: 3.3.0
     transitivePeerDependencies:
@@ -7405,18 +7401,18 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/universal-provider@2.26.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@walletconnect/universal-provider@2.26.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
       '@walletconnect/events': 1.0.1
       '@walletconnect/jsonrpc-http-connection': 1.0.8
       '@walletconnect/jsonrpc-provider': 1.0.14
       '@walletconnect/jsonrpc-types': 1.0.4
       '@walletconnect/jsonrpc-utils': 1.0.8
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
-      '@walletconnect/sign-client': 2.26.0(@upstash/redis@1.38.3)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@walletconnect/types': 2.26.0(@upstash/redis@1.38.3)
-      '@walletconnect/utils': 2.26.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)
+      '@walletconnect/sign-client': 2.26.0(@upstash/redis@1.41.1)(bufferutil@4.1.0)(typescript@5.9.2)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@walletconnect/types': 2.26.0(@upstash/redis@1.41.1)
+      '@walletconnect/utils': 2.26.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)
       es-toolkit: 1.45.1
       events: 3.3.0
     transitivePeerDependencies:
@@ -7445,7 +7441,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@walletconnect/utils@2.23.7(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)':
+  '@walletconnect/utils@2.23.7(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)':
     dependencies:
       '@msgpack/msgpack': 3.1.3
       '@noble/ciphers': 1.3.0
@@ -7453,13 +7449,13 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/base': 1.2.6
       '@walletconnect/jsonrpc-utils': 1.0.8
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       '@walletconnect/relay-api': 1.0.11
       '@walletconnect/relay-auth': 1.1.0
       '@walletconnect/safe-json': 1.0.2
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.23.7(@upstash/redis@1.38.3)
+      '@walletconnect/types': 2.23.7(@upstash/redis@1.41.1)
       '@walletconnect/window-getters': 1.0.1
       '@walletconnect/window-metadata': 1.0.1
       blakejs: 1.2.1
@@ -7489,7 +7485,7 @@ snapshots:
       - uploadthing
       - zod
 
-  '@walletconnect/utils@2.25.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)':
+  '@walletconnect/utils@2.25.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)':
     dependencies:
       '@msgpack/msgpack': 3.1.3
       '@noble/ciphers': 1.3.0
@@ -7497,12 +7493,12 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/base': 1.2.6
       '@walletconnect/jsonrpc-utils': 1.0.8
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       '@walletconnect/relay-api': 1.0.11
       '@walletconnect/relay-auth': 1.1.0
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.25.0(@upstash/redis@1.38.3)
+      '@walletconnect/types': 2.25.0(@upstash/redis@1.41.1)
       '@walletconnect/window-getters': 1.0.1
       '@walletconnect/window-metadata': 1.0.1
       blakejs: 1.2.1
@@ -7532,7 +7528,7 @@ snapshots:
       - uploadthing
       - zod
 
-  '@walletconnect/utils@2.26.0(@upstash/redis@1.38.3)(typescript@5.9.2)(zod@4.6.7)':
+  '@walletconnect/utils@2.26.0(@upstash/redis@1.41.1)(typescript@5.9.2)(zod@4.6.7)':
     dependencies:
       '@msgpack/msgpack': 3.1.3
       '@noble/ciphers': 1.3.0
@@ -7540,12 +7536,12 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/base': 1.2.6
       '@walletconnect/jsonrpc-utils': 1.0.8
-      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.38.3)
+      '@walletconnect/keyvaluestorage': 1.1.1(@upstash/redis@1.41.1)
       '@walletconnect/logger': 3.0.2
       '@walletconnect/relay-api': 1.0.11
       '@walletconnect/relay-auth': 1.1.0
       '@walletconnect/time': 1.0.2
-      '@walletconnect/types': 2.26.0(@upstash/redis@1.38.3)
+      '@walletconnect/types': 2.26.0(@upstash/redis@1.41.1)
       '@walletconnect/window-getters': 1.0.1
       '@walletconnect/window-metadata': 1.0.1
       blakejs: 1.2.1
@@ -7918,8 +7914,6 @@ snapshots:
   crypt@0.0.2:
     optional: true
 
-  crypto-js@4.2.0: {}
-
   csstype@3.2.3: {}
 
   damerau-levenshtein@1.0.8: {}
@@ -8013,9 +8007,9 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.12
 
-  drizzle-orm@0.45.2(@upstash/redis@1.38.3)(postgres@3.4.9):
+  drizzle-orm@0.45.2(@upstash/redis@1.41.1)(postgres@3.4.9):
     optionalDependencies:
-      '@upstash/redis': 1.38.3
+      '@upstash/redis': 1.41.1
       postgres: 3.4.9
 
   dunder-proto@1.0.1:
@@ -9906,7 +9900,7 @@ snapshots:
       '@unrs/resolver-binding-win32-ia32-msvc': 1.12.2
       '@unrs/resolver-binding-win32-x64-msvc': 1.12.2
 
-  unstorage@1.17.6(@upstash/redis@1.38.3)(idb-keyval@6.3.0):
+  unstorage@1.17.6(@upstash/redis@1.41.1)(idb-keyval@6.3.0):
     dependencies:
       anymatch: 3.1.3
       chokidar: 5.0.0
@@ -9917,7 +9911,7 @@ snapshots:
       ofetch: 1.5.1
       ufo: 1.6.4
     optionalDependencies:
-      '@upstash/redis': 1.38.3
+      '@upstash/redis': 1.41.1
       idb-keyval: 6.3.0
 
   update-browserslist-db@1.3.1(browserslist@4.28.8):

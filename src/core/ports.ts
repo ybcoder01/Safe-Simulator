@@ -40,11 +40,28 @@ export interface SafeDataPort {
     cursor: string | null,
     limit: number,
   ): Promise<Page<SafeTransaction>>;
+  /** Returns executable pending proposals from Safe Queue Service. */
+  listPendingMultisigTransactions(
+    safe: SafeRef,
+    cursor: string | null,
+    limit: number,
+  ): Promise<Page<SafeTransaction>>;
+  /** Returns the off-chain proposal feed used to observe signature and execution state changes. */
+  listQueuedMultisigTransactions(
+    safe: SafeRef,
+    cursor: string | null,
+    limit: number,
+  ): Promise<Page<SafeTransaction>>;
   /** Returns the complete service-authored Safe execution payload for signature-valid simulation. */
   getMultisigTransaction(
     safe: SafeRef,
     safeTxHash: Hex,
   ): Promise<SafeExecutionPayload | null>;
+  /** Returns the latest proposal lifecycle snapshot, including on-chain execution state. */
+  getMultisigTransactionState(
+    safe: SafeRef,
+    safeTxHash: Hex,
+  ): Promise<SafeTransaction | null>;
   listModuleTransactions(
     safe: SafeRef,
     cursor: string | null,
@@ -97,6 +114,17 @@ export interface ChainPort {
     chainId: ChainId,
     transactionHash: Hex,
   ): Promise<{ blockNumber: bigint; blockHash: Hex }>;
+  /** Finds the Safe execution event for an exact Safe transaction hash. */
+  findSafeExecution?(
+    safe: SafeRef,
+    safeTxHash: Hex,
+  ): Promise<{
+    readonly status: "executed" | "failed";
+    readonly transactionHash: Hex;
+    readonly blockNumber: bigint;
+    readonly blockHash: Hex;
+    readonly executedAt: number;
+  } | null>;
 }
 
 export interface SimulationPort {

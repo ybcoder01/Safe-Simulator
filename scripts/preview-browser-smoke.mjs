@@ -64,7 +64,15 @@ const pages = [
     path: liveExamplePath,
     expected: [
       "SUPPLY TO LENDING MARKET",
-      "Fathom executed route accounted for",
+      "Went through. Looks normal",
+      "Your Safe received 0.050001 fmUSDC and sent 0.05 USDC.",
+    ],
+    // Privy loads the optional Base Account provider globally. On this
+    // read-only route it logs a compatibility warning because our hardened
+    // COOP header intentionally remains `same-origin`; no Base Account or
+    // wallet control is exposed here (asserted below).
+    allowedConsoleErrors: [
+      /^(?:Base Account|Coinbase Wallet) SDK requires the Cross-Origin-Opener-Policy header/,
     ],
   },
 ];
@@ -256,7 +264,12 @@ try {
       message.method === "Runtime.consoleAPICalled" &&
       message.params.type === "error"
     ) {
-      pageFailures.push("console.error");
+      const detail = message.params.args
+        .map((argument) => argument.value ?? argument.description ?? "")
+        .filter(Boolean)
+        .join(" ")
+        .slice(0, 500);
+      pageFailures.push(detail ? `console.error: ${detail}` : "console.error");
     }
     if (message.method === "Runtime.exceptionThrown") {
       pageFailures.push(
@@ -318,3 +331,85 @@ try {
     );
 
     const location = await evaluate("location.href");
+    assert.equal(new URL(location).origin, base.origin);
+    assert.match(await evaluate("document.title"), /Safe Inspector/);
+
+    const controlText = await evaluate(`
+      Array.from(document.querySelectorAll("button, a, input, select, textarea"))
+        .map((element) =>
+          [
+            element.innerText,
+            element.getAttribute("aria-label"),
+            element.getAttribute("title"),
+            element.getAttribute("name"),
+          ].filter(Boolean).join(" ")
+        )
+        .join("\\n")
+    `);
+    assert.doesNotMatch(
+      controlText,
+      forbiddenControl,
+      `${page.name} exposed a forbidden interactive control.`,
+    );
+    assert.doesNotMatch(
+      bodyText,
+      /wallet connection required|connect a wallet to continue/i,
+      `${page.name} introduced a wallet dependency.`,
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    if (page.allowConsoleErrors) {
+      pageFailures = pageFailures.filter(
+        (failure) => !failure.startsWith("console.error"),
+      );
+    } else if (page.allowedConsoleErrors) {
+      pageFailures = pageFailures.filter((failure) => {
+        const detail = failure.replace(/^console\.error:\s*/, "");
+        return !page.allowedConsoleErrors.some((pattern) =>
+          pattern.test(detail),
+        );
+      });
+    }
+    assert.deepEqual(
+      pageFailures,
+      [],
+      `${page.name} emitted browser failures: ${pageFailures.join(" | ")}`,
+    );
+  }
+
+  stopListening();
+  cdp.socket.close();
+
+  console.log(
+    JSON.stringify({
+      deployment: base.origin,
+      checks: pages.map((page) => page.name),
+      browser: "chromium",
+      consoleErrors: 0,
+      pageExceptions: 0,
+      forbiddenControls: 0,
+      status: "ok",
+    }),
+  );
+} finally {
+  if (chrome.exitCode === null) {
+    chrome.kill("SIGTERM");
+    await Promise.race([
+      new Promise((resolve) => chrome.once("exit", resolve)),
+      new Promise((resolve) => setTimeout(resolve, 2_000)),
+    ]);
+  }
+  if (chrome.exitCode === null) {
+    chrome.kill("SIGKILL");
+    await Promise.race([
+      new Promise((resolve) => chrome.once("exit", resolve)),
+      new Promise((resolve) => setTimeout(resolve, 2_000)),
+    ]);
+  }
+  await rm(profileDirectory, {
+    recursive: true,
+    force: true,
+    maxRetries: 5,
+    retryDelay: 200,
+  });
+}

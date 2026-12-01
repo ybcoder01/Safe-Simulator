@@ -185,22 +185,38 @@ function ports(
   overrides: Record<string, unknown> = {},
   chainOverrides: Record<string, unknown> = {},
 ) {
+  const cache = {
+    get: vi.fn(),
+    set: vi.fn(),
+  };
   const persistence = {
     findTransaction: vi.fn(),
-    findAnalysis: vi.fn(),
-    findExecutionEvidence: vi.fn(),
-    saveAnalysis: vi.fn(),
-    saveExecutionEvidence: vi.fn(),
+    findAnalysis: vi.fn().mockResolvedValue(null),
+    findExecutionEvidence: vi.fn().mockResolvedValue(null),
+    saveAnalysis: vi.fn().mockResolvedValue(undefined),
+    saveExecutionEvidence: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
   const chain = {
     getCode: vi.fn().mockResolvedValue("0x6000" as Hex),
+    getSafeSnapshot: vi.fn().mockResolvedValue({
+      chainId: 50,
+      address: safeAddress,
+      owners: [],
+      threshold: 1,
+      nonce: 1n,
+      version: "1.4.1",
+      guard: null,
+      modules: [],
+      implementation: null,
+      observedAt: 99,
+    }),
     ...chainOverrides,
   };
   return {
     value: {
       abi: {},
-      cache: {},
+      cache,
       chain,
       persistence,
       safeData: {},
@@ -209,6 +225,7 @@ function ports(
     } as unknown as NeutralTransactionAnalysisPorts,
     persistence,
     chain,
+    cache,
   };
 }
 
@@ -224,6 +241,39 @@ beforeEach(() => {
 });
 
 describe("resolveNeutralTransactionAnalysis", () => {
+  it("recomputes legacy cached analysis that has no review context", async () => {
+    const state = ports();
+    state.cache.get.mockResolvedValue({
+      engineVersion: TRANSACTION_ANALYSIS_ENGINE_VERSION,
+      blockHash,
+    });
+    state.persistence.findAnalysis.mockResolvedValue({
+      safeTxHash,
+      engineVersion: TRANSACTION_ANALYSIS_ENGINE_VERSION,
+      verdict: "known",
+      findings: [],
+      simulation,
+      createdAt: 3,
+      immutable: true,
+      reviewContext: null,
+    } satisfies AnalysisResult);
+
+    const result = await resolveNeutralTransactionAnalysis(
+      transaction(),
+      state.value,
+    );
+
+    expect(resolveContractInsight).toHaveBeenCalled();
+    expect(result.reviewContext).toEqual(
+      expect.objectContaining({ capturedAt: 99 }),
+    );
+    expect(state.persistence.saveAnalysis).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reviewContext: expect.objectContaining({ capturedAt: 99 }),
+      }),
+    );
+  });
+
   it("persists immutable executed evidence without profile trust records", async () => {
     const state = ports();
     state.persistence.findExecutionEvidence.mockResolvedValue({
@@ -256,15 +306,18 @@ describe("resolveNeutralTransactionAnalysis", () => {
     expect(result.persisted.engineVersion).toBe(
       TRANSACTION_ANALYSIS_ENGINE_VERSION,
     );
-    expect(state.persistence.saveAnalysis).toHaveBeenCalledWith({
-      safeTxHash,
-      engineVersion: TRANSACTION_ANALYSIS_ENGINE_VERSION,
-      verdict: "known",
-      findings: baselineVerdict.findings,
-      simulation,
-      createdAt: 99,
-      immutable: true,
-    });
+    expect(state.persistence.saveAnalysis).toHaveBeenCalledWith(
+      expect.objectContaining({
+        safeTxHash,
+        engineVersion: TRANSACTION_ANALYSIS_ENGINE_VERSION,
+        verdict: "known",
+        findings: baselineVerdict.findings,
+        simulation,
+        createdAt: 99,
+        immutable: true,
+        reviewContext: expect.objectContaining({ capturedAt: 99 }),
+      }),
+    );
   });
 
   it("anchors delegate target bytecode to the executed block", async () => {
