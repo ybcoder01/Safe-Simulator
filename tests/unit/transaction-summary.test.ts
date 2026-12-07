@@ -164,6 +164,7 @@ describe("transaction summary privacy and provider boundary", () => {
         const body = JSON.parse(String(init?.body)) as {
           messages: Array<{ role: string; content: string }>;
           provider: Record<string, unknown>;
+          reasoning?: Record<string, unknown>;
           response_format: { type: string; json_schema: { strict: boolean } };
           temperature?: unknown;
           max_tokens?: unknown;
@@ -175,6 +176,7 @@ describe("transaction summary privacy and provider boundary", () => {
           zdr: true,
           require_parameters: true,
         });
+        expect(body.reasoning).toEqual({ effort: "low", exclude: true });
         expect(body.response_format.type).toBe("json_schema");
         expect(body.response_format.json_schema.strict).toBe(true);
         expect(body).not.toHaveProperty("temperature");

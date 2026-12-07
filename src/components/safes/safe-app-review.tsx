@@ -17,6 +17,10 @@ import {
 import { EvidenceFindings } from "@/components/shared/evidence-findings";
 import styles from "./safe-app-review.module.css";
 import type { ManualSimulationView } from "@/lib/api/manual-simulation";
+import {
+  formatPublicSummaryError,
+  type PublicSummaryError,
+} from "@/lib/api/summary-error";
 import { findingReviewSummary } from "@/lib/finding-guidance";
 import {
   executionPayloadFromSafeAppsDetails,
@@ -59,7 +63,7 @@ interface SummaryApiResponse {
     readonly model: string;
     readonly summary: AiSummary;
   };
-  readonly error?: { readonly message?: string };
+  readonly error?: PublicSummaryError;
 }
 
 interface CapturedTransaction {
@@ -447,9 +451,7 @@ export function SafeAppReview() {
         });
         const body = (await response.json()) as SummaryApiResponse;
         if (!response.ok || !body.data?.summary) {
-          throw new Error(
-            body.error?.message ?? "The AI explanation could not be generated.",
-          );
+          throw new Error(formatPublicSummaryError(body.error));
         }
         if (summaryRequestRef.current === requestId) {
           setAiSummary(body.data.summary);

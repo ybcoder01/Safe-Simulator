@@ -25,6 +25,7 @@ import {
   requestTransactionSummary,
   TransactionSummaryProviderError,
 } from "@/lib/api/transaction-summary";
+import { publicSummaryProviderError } from "@/lib/api/summary-error";
 import { authSessionFromRequest } from "@/lib/auth/session";
 
 const MAX_REQUEST_BYTES = 70_000;
@@ -151,10 +152,15 @@ export async function POST(request: NextRequest) {
       error: cause instanceof Error ? cause.message : String(cause),
     });
     if (cause instanceof TransactionSummaryProviderError) {
-      return error(
-        "The AI explanation could not be generated right now.",
-        502,
-        cause.code,
+      return NextResponse.json(
+        {
+          error: publicSummaryProviderError({
+            code: cause.code,
+            providerStatus: cause.providerStatus,
+            stage: cause.stage,
+          }),
+        },
+        { status: 502 },
       );
     }
     return error(
