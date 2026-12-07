@@ -700,9 +700,13 @@ export async function requestTransactionSummary(
               zdr: true,
               require_parameters: true,
             },
+            reasoning: {
+              effort: "low",
+              exclude: true,
+            },
             max_completion_tokens: MAX_COMPLETION_TOKENS,
           }),
-          signal: AbortSignal.timeout(20_000),
+          signal: AbortSignal.timeout(30_000),
         },
       );
     } catch (cause) {
